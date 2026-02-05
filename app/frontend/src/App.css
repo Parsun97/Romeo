@@ -1,0 +1,315 @@
+
+Action: file_editor create /app/frontend/src/App.css --file-text "/* Romeo Lane Karnal - App Specific Styles */
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(5, 5, 5, 0.95) 0%,
+    rgba(5, 5, 5, 0.7) 50%,
+    rgba(5, 5, 5, 0.4) 100%
+  );
+}
+
+/* Navigation */
+.nav-link {
+  position: relative;
+  color: #EDEDED;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #D4AF37;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #D4AF37;
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* Menu Card */
+.menu-card {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.menu-card-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.menu-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.menu-card:hover .menu-card-image img {
+  transform: scale(1.1);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.8) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Event Card */
+.event-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.event-card-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.event-card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+.event-card-content {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+}
+
+/* Review Card */
+.review-card {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: border-color 0.3s;
+}
+
+.review-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Footer */
+.footer-link {
+  color: #888;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #D4AF37;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #D4AF37;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Cart Badge */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  background: #B026FF;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background: rgba(5, 5, 5, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+  padding: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* Section Divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.5),
+    transparent
+  );
+  margin: 4rem 0;
+}
+
+/* Signature Badge */
+.signature-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #F2D06B 100%);
+  color: #000;
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Veg Badge */
+.veg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #22C55E;
+  font-size: 0.75rem;
+}
+
+.veg-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #22C55E;
+  border-radius: 2px;
+}
+
+/* Price Tag */
+.price-tag {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: #D4AF37;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Toast Styles */
+.toast-success {
+  background: #111 !important;
+  border: 1px solid #22C55E !important;
+  color: #fff !important;
+}
+
+.toast-error {
+  background: #111 !important;
+  border: 1px solid #EF4444 !important;
+  color: #fff !important;
+}
+"
+Observation: Overwrite successful: /app/frontend/src/App.css
